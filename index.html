@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PosterForge — Risograph Poster Studio | Project #98</title>
+<meta name="description" content="Design bold duotone posters in your browser — editable type, risograph halftones, four layouts, print-ready PNG export in post, square and story sizes. No upload, no sign-up.">
+<meta property="og:title" content="PosterForge — Risograph Poster Studio">
+<meta property="og:description" content="Project #98 of the road to 100: a poster press in your pocket. Type it, ink it, export it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ff4d2e'/%3E%3Ccircle cx='32' cy='26' r='15' fill='%23ffe9d6'/%3E%3Crect x='10' y='46' width='44' height='7' fill='%23073b3a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="PosterForge home"><span class="brand-mark" aria-hidden="true"></span>POSTER<b>FORGE</b></a>
+  <p class="top-note">RISO PRESS · EST. FINALE DAY</p>
+  <span class="badge98">PROJECT #98 / 100</span>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">✦ Two inks. One loud idea.</p>
+      <h1>Type it.<br><span>Ink it.</span><br>Stick it up.</h1>
+      <p class="lede">A risograph poster press that lives in your browser. Pick a template, write your words, roll the halftone drum — then export a print-ready PNG for a post, a square, or a story.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ink" href="#studio">Start pressing ↓</a>
+        <button class="btn btn-ghost" id="surpriseTop" type="button">🎲 Surprise press</button>
+      </div>
+      <ul class="hero-facts">
+        <li><b id="factTemplates">6</b> templates</li>
+        <li><b>4</b> layouts</li>
+        <li><b>3</b> export sizes</li>
+        <li><b>0</b> uploads</li>
+      </ul>
+    </div>
+    <div class="hero-poster" aria-hidden="true">
+      <div class="mini-poster mp-a"><small>98 / 100</small><strong>ALMOST<br>THERE</strong><i></i><em>FINALE DAY · 30 DEC</em></div>
+      <div class="mini-poster mp-b"><small>LIVE TONIGHT</small><strong>MAKE<br>NOISE</strong><i></i><em>DOORS 7 PM</em></div>
+      <div class="tape tape-1"></div><div class="tape tape-2"></div>
+    </div>
+  </section>
+
+  <section class="studio" id="studio" aria-label="Poster studio">
+    <div class="controls panel">
+      <h2><span>01</span> Pick a template</h2>
+      <div class="chip-row" id="templateRow" role="group" aria-label="Templates"></div>
+
+      <h2><span>02</span> Your words</h2>
+      <label class="field">Kicker <input id="inKicker" maxlength="42" autocomplete="off"></label>
+      <label class="field">Headline <textarea id="inHeadline" rows="2" maxlength="90"></textarea></label>
+      <label class="field">Sub-line <input id="inSub" maxlength="90" autocomplete="off"></label>
+      <div class="field-pair">
+        <label class="field">Footer left <input id="inFootL" maxlength="34" autocomplete="off"></label>
+        <label class="field">Footer right <input id="inFootR" maxlength="34" autocomplete="off"></label>
+      </div>
+      <p class="hint" id="fitHint" aria-live="polite"></p>
+
+      <h2><span>03</span> Ink &amp; layout</h2>
+      <p class="group-label">Duotone ink pair</p>
+      <div class="swatch-row" id="inkRow" role="group" aria-label="Ink pairs"></div>
+      <p class="group-label">Layout</p>
+      <div class="chip-row" id="layoutRow" role="group" aria-label="Layouts"></div>
+      <p class="group-label">Shape behind the type</p>
+      <div class="chip-row" id="shapeRow" role="group" aria-label="Shapes"></div>
+
+      <div class="sliders">
+        <label>Headline size <output id="outSize"></output><input type="range" id="rgSize" min="70" max="140" step="1"></label>
+        <label>Halftone dots <output id="outDots"></output><input type="range" id="rgDots" min="0" max="100" step="1"></label>
+        <label>Print grain <output id="outGrain"></output><input type="range" id="rgGrain" min="0" max="100" step="1"></label>
+        <label>Ink misregistration <output id="outShift"></output><input type="range" id="rgShift" min="0" max="14" step="1"></label>
+      </div>
+
+      <div class="toggle-row">
+        <label class="toggle"><input type="checkbox" id="tgFrame"> Press frame + crop marks</label>
+        <label class="toggle"><input type="checkbox" id="tgTilt"> Slight poster tilt</label>
+      </div>
+      <p class="contrast" id="contrastNote" aria-live="polite"></p>
+    </div>
+
+    <div class="stage panel">
+      <div class="stage-head">
+        <h2><span>04</span> The proof</h2>
+        <div class="chip-row" id="sizeRow" role="group" aria-label="Export size"></div>
+      </div>
+      <div class="poster-wrap" id="posterWrap">
+        <canvas id="poster" width="1080" height="1350" role="img" aria-label="Live poster preview"></canvas>
+      </div>
+      <p class="stage-meta" id="stageMeta" aria-live="polite"></p>
+      <div class="stage-actions">
+        <button class="btn btn-ink" id="btnDownload" type="button">⬇ Download PNG</button>
+        <button class="btn btn-ghost" id="btnSave" type="button">Save to press shelf</button>
+        <button class="btn btn-ghost" id="btnShare" type="button">Copy share link</button>
+        <button class="btn btn-ghost" id="btnCaption" type="button">Copy caption</button>
+      </div>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="shelf panel" aria-label="Saved posters">
+    <div class="shelf-head">
+      <h2><span>05</span> Press shelf</h2>
+      <p>Saved in this browser only. Tap one to load it back onto the press.</p>
+    </div>
+    <div class="shelf-grid" id="shelfGrid"></div>
+    <p class="empty" id="shelfEmpty">Nothing on the shelf yet — press <b>Save to press shelf</b> and your poster waits here, even after you close the tab.</p>
+  </section>
+
+  <section class="how panel">
+    <h2>How a risograph thinks</h2>
+    <div class="how-grid">
+      <article><b>Two drums, two inks</b><p>A real risograph prints one colour at a time from a stencil drum. PosterForge keeps that discipline: every design is exactly two inks on paper, so it always looks printed — never filtered.</p></article>
+      <article><b>Halftone does the shading</b><p>There is no grey ink on the drum. Dots of different density fake the tones. Slide the halftone control and watch the sun dissolve into print texture.</p></article>
+      <article><b>Misregistration is charm</b><p>Real riso layers never line up perfectly. The offset slider nudges the second ink off-register, the way a fast press run actually looks.</p></article>
+    </div>
+  </section>
+
+  <footer class="finale-note">
+    <p><b>Finale day, build 3 of 5.</b> JourneyMap drew the route, StatsWall counted the tiles — PosterForge prints the poster for it. Two builds remain: ThankYou Wall, then Century at exactly #100.</p>
+    <p class="foot-links"><a href="https://siddhesh3586.github.io/">← Portfolio · 98 live projects</a> · <a href="https://github.com/Siddhesh3586/posterforge-riso-studio">Source on GitHub</a></p>
+  </footer>
+</main>
+<script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="gsap-enhance.js" defer></script>
+</body>
+</html>
